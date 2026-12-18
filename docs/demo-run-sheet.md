@@ -12,6 +12,22 @@ About 90 minutes, with a Mac, an iPhone, a prepared Pi, and Wi-Fi.
 - [ ] Check `docker run --rm hello-world` works on the Pi.
 - [ ] Ask her to bring her Mac and iPhone, and her Claude Pro login.
 
+## Rehearsal (presenter, on your own)
+Run the whole "On the day" section with **your own** accounts, timing each step and noting anything unexpected.
+- **Repo:** "Use this template" into your account as e.g. `rehearsal-calm-dots` (Public).
+- **Claude Code:** your own claude.ai/code. You're already connected to GitHub, so you won't see the first-time "connect GitHub" screens Madison will. Watch for them on the day, and give the Claude GitHub app access to her new repo.
+- **Tailscale:** join the Pi to *your* tailnet for the rehearsal.
+- **Not rehearsable with your accounts:** GitHub sign-up and two-factor, first-time Tailscale sign-in on her iPhone and Mac. Allow 5 extra minutes for these.
+
+**Reset afterwards** (so the Pi is clean for her tailnet and repo). On the Pi:
+```bash
+cd ~/rehearsal-calm-dots && docker compose down && crontab -l | grep -v pi/update.sh | crontab - ; cd ~ && rm -rf ~/rehearsal-calm-dots
+```
+```bash
+sudo tailscale logout
+```
+Then: in your Tailscale admin, remove the Pi from **Machines**, and on GitHub delete `rehearsal-calm-dots` (Settings → Danger zone). Re-flashing the card from scratch is the alternative if you'd rather start completely fresh.
+
 ## On the day
 1. **Accounts (15 min):** follow [getting-started-mac.md](getting-started-mac.md) steps 1–2 and 4 on her Mac and iPhone: GitHub, Claude Code connected to GitHub, Tailscale on both.
 2. **Her repo (5 min):** **Use this template**, name it e.g. `calm-dots`, Public.
