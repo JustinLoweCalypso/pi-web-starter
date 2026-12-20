@@ -11,6 +11,7 @@ Copy a prompt into Claude Code, then keep going one small change at a time ("mak
 - "Add soft sounds with the Web Audio API: a gentle chime when a round is complete."
 - "Add a home screen with big buttons for each mode, and my best scores."
 - "Make it installable on my iPhone home screen (a web app manifest and icon)."
+- "Add an **ambient mode** for a TV (open it with `?ambient`): no tapping needed, with slowly drifting, softly changing dot patterns, like a calming screensaver." (Pairs with kiosk mode in pi-setup.md.)
 
 ## 2. Weather in three cities (the next step up: data and charts)
 Compare the weather in **Brisbane, Perth and Helsinki** on charts. The page asks **Open-Meteo** (free, no sign-up) for the forecast and recent history.

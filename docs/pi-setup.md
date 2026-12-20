@@ -11,7 +11,11 @@ Wipe it completely (or use a fresh SD card and keep the old one as a backup); do
 
 ## 1. Flash the card (on a PC or Mac)
 1. Install **Raspberry Pi Imager** from raspberrypi.com/software.
-2. **Device:** Raspberry Pi 4. **OS:** *Raspberry Pi OS (other)* → **Raspberry Pi OS Lite (64-bit)**. **Storage:** the microSD card.
+2. **Device:** Raspberry Pi 4. **OS:** either
+   - **Raspberry Pi OS (64-bit)** (with desktop). Choose this if it might ever drive a TV or monitor, e.g. kiosk mode (see "Kiosk" below). It still works headless over SSH exactly the same. Or:
+   - *Raspberry Pi OS (other)* → **Raspberry Pi OS Lite (64-bit)**: no desktop, lightest, for headless-only use.
+
+   **Storage:** the microSD card.
 3. **Customise** (a wizard step in newer Imager versions; "Edit settings" in older ones):
    - **Hostname:** `<hostname>` (e.g. `madison-pi`). Lowercase, no spaces.
    - **Username and password:** `<user>` and a strong password. Store it in a password manager.
@@ -96,6 +100,18 @@ sudo apt install -y git && git config --global user.name "<Name>" && git config 
 - **Automatic security updates:** `sudo apt install -y unattended-upgrades`
 - **Shut down properly** before unplugging: `sudo poweroff`. Pulling the power mid-write can corrupt an SD card.
 - **Back up** anything you care about off the card. SD cards wear out.
+
+## Kiosk: show a page full-screen on a TV (desktop edition only)
+Plug in HDMI (use the port next to the power socket, HDMI0). Then on the Pi:
+1. `sudo raspi-config` → **System Options → Boot / Auto Login → Desktop Autologin**. Then **Display Options → Screen Blanking → No**.
+2. Make the browser open the page full-screen at login:
+   ```bash
+   mkdir -p ~/.config/labwc && echo 'chromium --kiosk --noerrdialogs --disable-infobars --disable-session-crashed-bubble http://localhost:8080 &' >> ~/.config/labwc/autostart
+   ```
+3. `sudo reboot`. The page should fill the screen. To leave kiosk mode, press **Alt+F4** (with a keyboard), or remove that line from `~/.config/labwc/autostart`.
+4. **No TV attached?** Booting to text only saves memory: `sudo raspi-config` → **System Options → Boot / Auto Login → Console Autologin**.
+
+_Checked against Raspberry Pi OS with the labwc desktop. If the browser command is `chromium-browser` on your image, use that name instead._
 
 ## Known gotchas
 | Symptom | Cause / fix |
